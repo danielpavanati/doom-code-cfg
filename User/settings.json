@@ -76,18 +76,34 @@
             "source.organizeImports.ruff": "explicit"
         }
     },
-    "python.analysis.typeCheckingMode": "standard",
+    // Language server: basedpyright instead of Pylance.
+    "python.languageServer": "None",
+    // basedpyright defaults to "recommended" (much stricter); "standard" matches Pylance.
+    "basedpyright.analysis.typeCheckingMode": "standard",
     "python.testing.pytestEnabled": true,
 
     // Install these in WSL/SSH remotes automatically when a remote window opens.
     "remote.defaultExtensionsIfInstalledLocally": [
         "ms-python.python",
-        "ms-python.vscode-pylance",
+        "detachhead.basedpyright",
         "ms-python.debugpy",
         "ms-python.vscode-python-envs",
         "charliermarsh.ruff",
         "tamasfe.even-better-toml",
         "ms-azuretools.vscode-containers"
+    ],
+
+    // Classic flat layout: no floating panels with margins and rounded corners.
+    "workbench.experimental.modernUI": false,
+
+    // No status bar (footer).
+    "workbench.statusBar.visible": false,
+
+    // Custom UI Style: patches VS Code's UI with the files in custom-ui/
+    // (install.ps1 copies them to %APPDATA%\Code\User\custom-ui).
+    // Apply with "Custom UI Style: Reload"; re-run after every VS Code update.
+    "custom-ui-style.external.imports": [
+        "file://${userHome}/AppData/Roaming/Code/User/custom-ui/hide-titlebar.js"
     ],
 
     // Leader bindings (map! :leader ...)
@@ -126,6 +142,13 @@
             "type": "command",
             "command": "workbench.action.duplicateWorkspaceInNewWindow"
         },
+        // SPC q f → Delete frame (delete-frame): close this window
+        {
+            "keys": "q.f",
+            "name": "Delete frame",
+            "type": "command",
+            "command": "workbench.action.closeWindow"
+        },
         // SPC c X → Project diagnostics (flymake-show-project-diagnostics)
         {
             "keys": "c.X",
@@ -135,5 +158,6 @@
         }
     ],
     "workbench.secondarySideBar.defaultVisibility": "hidden",
-    "chat.viewSessions.orientation": "stacked"
+    "chat.viewSessions.orientation": "stacked",
+    "doom.dashboard.openOnActivation": false
 }

@@ -63,6 +63,27 @@ foreach ($file in 'settings.json', 'keybindings.json') {
     }
 }
 
+# ── Custom UI Style resources (loaded from %APPDATA%\Code\User\custom-ui) ──
+Write-Step 'Custom UI resources'
+$uiSource = Join-Path $repo 'custom-ui'
+$uiTarget = Join-Path $userDir 'custom-ui'
+$uiChanged = $false
+try {
+    New-Item -ItemType Directory -Force $uiTarget | Out-Null
+    foreach ($item in Get-ChildItem $uiSource -File) {
+        $dest = Join-Path $uiTarget $item.Name
+        if ((Test-Path $dest) -and (Get-FileHash $dest).Hash -eq (Get-FileHash $item.FullName).Hash) {
+            Write-Host "    $($item.Name) (up to date)"
+            continue
+        }
+        Copy-Item $item.FullName $dest -Force -ErrorAction Stop
+        Write-Host "    installed $($item.Name)"
+        $uiChanged = $true
+    }
+} catch {
+    Add-Warning "could not install custom-ui files: $($_.Exception.Message)"
+}
+
 if ($SkipExtensions) {
     Write-Step 'Extensions skipped'
 } elseif (-not (Test-Command code)) {
@@ -120,5 +141,10 @@ if ($warnings.Count) {
     Write-Step "Finished with $($warnings.Count) warning(s):"
     $warnings | ForEach-Object { Write-Host "    - $_" -ForegroundColor Yellow }
     exit 1
+}
+if ($uiChanged) {
+    Write-Host ''
+    Write-Host 'Custom UI files changed: in VS Code run "Custom UI Style: Reload" (C-M-x) to apply them.' -ForegroundColor Yellow
+    Write-Host 'Also run it after every VS Code update, which removes the patch.' -ForegroundColor Yellow
 }
 Write-Step 'Done. If anything changed, fully quit and reopen VS Code.'

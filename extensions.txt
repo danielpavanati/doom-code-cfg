@@ -1,6 +1,7 @@
 bearylabs.doom
 bearylabs.doom-workspace
 charliermarsh.ruff
+detachhead.basedpyright
 fwcd.kotlin
 kahole.magit
 ms-azuretools.vscode-containers
@@ -15,6 +16,7 @@ ms-vscode.powershell
 ms-vscode.remote-explorer
 ntbbloodbath.doom-one
 redhat.java
+subframe7536.custom-ui-style
 tamasfe.even-better-toml
 vscjava.vscode-gradle
 vscjava.vscode-java-debug
