@@ -2,11 +2,13 @@ angular.ng-template
 bearylabs.doom
 bearylabs.doom-workspace
 bigonazzi.slncode
+charliermarsh.ruff
 dones.blitz3d
 fwcd.kotlin
 hezkore.blitzmax
 kahole.magit
 logerfo.sln-support
+ms-azuretools.vscode-containers
 ms-dotnettools.csdevkit
 ms-dotnettools.csharp
 ms-dotnettools.vscode-dotnet-runtime
@@ -27,6 +29,7 @@ ms-vscode.remote-explorer
 ntbbloodbath.doom-one
 redhat.java
 ritwickdey.liveserver
+tamasfe.even-better-toml
 vscjava.vscode-gradle
 vscjava.vscode-java-debug
 vscjava.vscode-java-dependency

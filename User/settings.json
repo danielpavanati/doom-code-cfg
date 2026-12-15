@@ -73,6 +73,29 @@
     "workbench.layoutControl.enabled": false,
     "workbench.editor.editorActionsLocation": "hidden",
 
+    // ── Python (FastAPI / SQLAlchemy / Pydantic) ─────────────────────
+    // Ruff formats, lints and sorts imports on save (SPC c f also uses it).
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+    "python.analysis.typeCheckingMode": "standard",
+    "python.testing.pytestEnabled": true,
+
+    // Install these in WSL/SSH remotes automatically when a remote window opens.
+    "remote.defaultExtensionsIfInstalledLocally": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml",
+        "ms-azuretools.vscode-containers"
+    ],
+
     // Leader bindings (map! :leader ...)
     "whichkey.bindingOverrides": [
         // SPC e → Project sidebar (+treemacs/toggle)
