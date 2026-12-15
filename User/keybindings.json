@@ -14,5 +14,13 @@
     { "key": "ctrl+h", "command": "workbench.action.navigateLeft",  "when": "sideBarFocus && !inputFocus && !inQuickInput" },
     { "key": "ctrl+j", "command": "workbench.action.navigateDown",  "when": "sideBarFocus && !inputFocus && !inQuickInput" },
     { "key": "ctrl+k", "command": "workbench.action.navigateUp",    "when": "sideBarFocus && !inputFocus && !inQuickInput" },
-    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "sideBarFocus && !inputFocus && !inQuickInput" }
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "sideBarFocus && !inputFocus && !inQuickInput" },
+
+    // Zoom the whole window (text and UI), everywhere. Replaces Doom Code's
+    // editor-only font zoom on these keys. Per window, not saved to settings.
+    { "key": "ctrl+=", "command": "-editor.action.fontZoomIn",  "when": "editorTextFocus" },
+    { "key": "ctrl+-", "command": "-editor.action.fontZoomOut", "when": "editorTextFocus" },
+    { "key": "ctrl+=", "command": "workbench.action.zoomIn" },
+    { "key": "ctrl+-", "command": "workbench.action.zoomOut" },
+    { "key": "ctrl+0", "command": "workbench.action.zoomReset" }
 ]

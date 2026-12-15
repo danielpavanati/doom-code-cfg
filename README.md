@@ -26,6 +26,7 @@ Doom Emacs–style VS Code setup built on [Doom Code](https://marketplace.visual
 | `SPC q f` | Delete frame (close this window) |
 | `C-h/j/k/l` (normal, sidebar) | Move between windows |
 | `C-M-x` | Command palette (M-x) |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom the whole window in / out / reset (per window, not saved) |
 
 Line numbers are relative.
 
