@@ -62,6 +62,17 @@
     "terminal.integrated.env.windows": {
         "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1"
     },
+    // (add-to-list 'default-frame-alist '(undecorated . t))
+    // VS Code hides its title bar when nothing needs it: no window buttons,
+    // menu, command center, layout controls or editor action buttons.
+    // Move/resize with Win+arrows, close with Alt+F4. Needs a restart.
+    "window.titleBarStyle": "custom",
+    "window.controlsStyle": "hidden",
+    "window.menuBarVisibility": "hidden",
+    "window.commandCenter": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.editor.editorActionsLocation": "hidden",
+
     // Leader bindings (map! :leader ...)
     "whichkey.bindingOverrides": [
         // SPC e → Project sidebar (+treemacs/toggle)

@@ -23,7 +23,7 @@ Doom Emacs–style VS Code setup built on [Doom Code](https://marketplace.visual
 | `C-h/j/k/l` (normal, sidebar) | Move between windows |
 | `C-M-x` | Command palette (M-x) |
 
-Line numbers are relative.
+Line numbers are relative. The title bar is hidden entirely (like an undecorated Emacs frame): move/resize with `Win+arrows`, close with `Alt+F4`.
 
 ## jk-escape
 
@@ -32,7 +32,8 @@ Line numbers are relative.
   `{`/`}` previous/next command · `/` find · `SPC` which-key · `C-h/j/k/l` windows ·
   `i`/`a`/`I`/`A`/`Enter` back to typing. Other keys are swallowed.
   Disabled while a full-screen program (vim, htop, less) is running.
-- **Chat input:** `jk` erases the `j` and returns focus to the editor.
+- **Chat input, debug console, source-control commit box:** `jk` erases the `j` and returns focus to the editor.
+- **Visual mode:** `jk` exits to normal mode (the `j` motion is undone).
 - Timeout between `j` and `k`: `jkEscape.timeout` (default 200 ms).
 
 ## Install
@@ -48,5 +49,5 @@ Get-Content extensions.txt | ForEach-Object { code --install-extension $_ }
 cd extensions\jk-escape
 node build-manifest.js
 npx @vscode/vsce package --allow-missing-repository --skip-license
-code --install-extension jk-escape-0.1.0.vsix
+code --install-extension jk-escape-0.2.0.vsix
 ```

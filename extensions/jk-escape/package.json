@@ -2,7 +2,7 @@
   "name": "jk-escape",
   "displayName": "jk escape (local)",
   "description": "evil-escape style \"jk\" for the terminal and chat input, plus a terminal normal state.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "local",
   "license": "UNLICENSED",
   "engines": {
@@ -72,7 +72,35 @@
       },
       {
         "key": "j",
-        "when": "inChatInput",
+        "when": "(inChatInput || inDebugRepl || (editorTextFocus && resourceScheme == 'vscode-scm'))",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            {
+              "command": "default:type",
+              "args": {
+                "text": "j"
+              }
+            },
+            "jkEscape.arm"
+          ]
+        }
+      },
+      {
+        "key": "k",
+        "when": "(inChatInput || inDebugRepl || (editorTextFocus && resourceScheme == 'vscode-scm')) && jkEscape.armed",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            "deleteLeft",
+            "jkEscape.disarm",
+            "workbench.action.focusActiveEditorGroup"
+          ]
+        }
+      },
+      {
+        "key": "j",
+        "when": "editorTextFocus && vim.active && vim.mode =~ /^Visual/",
         "command": "runCommands",
         "args": {
           "commands": [
@@ -88,13 +116,18 @@
       },
       {
         "key": "k",
-        "when": "inChatInput && jkEscape.armed",
+        "when": "editorTextFocus && vim.active && vim.mode =~ /^Visual/ && jkEscape.armed",
         "command": "runCommands",
         "args": {
           "commands": [
-            "deleteLeft",
+            {
+              "command": "type",
+              "args": {
+                "text": "k"
+              }
+            },
             "jkEscape.disarm",
-            "workbench.action.focusActiveEditorGroup"
+            "extension.vim_escape"
           ]
         }
       },

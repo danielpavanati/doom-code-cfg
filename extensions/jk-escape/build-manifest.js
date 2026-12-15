@@ -6,7 +6,10 @@ const path = require('path');
 const T = 'terminalFocus';
 const INSERT = `${T} && !jkEscape.terminalNormal && !terminalAltBufferActive`;
 const NORMAL = `${T} && jkEscape.terminalNormal`;
-const CHAT = 'inChatInput';
+// Text inputs that are real code editors (so default:type / deleteLeft work):
+// chat input, debug console, source-control commit box.
+const CHAT = "(inChatInput || inDebugRepl || (editorTextFocus && resourceScheme == 'vscode-scm'))";
+const VISUAL = 'editorTextFocus && vim.active && vim.mode =~ /^Visual/';
 
 const kb = [];
 const run = (command, args) => ({ command: 'jkEscape.run', args: { command, args } });
@@ -22,11 +25,20 @@ kb.push({
 });
 kb.push({
   key: 'j', when: CHAT, command: 'runCommands',
-  args: { commands: [{ command: 'type', args: { text: 'j' } }, 'jkEscape.arm'] },
+  args: { commands: [{ command: 'default:type', args: { text: 'j' } }, 'jkEscape.arm'] },
 });
 kb.push({
   key: 'k', when: `${CHAT} && jkEscape.armed`, command: 'runCommands',
   args: { commands: ['deleteLeft', 'jkEscape.disarm', 'workbench.action.focusActiveEditorGroup'] },
+});
+// Visual mode: "j" moves at once (no lag); "k" moves back, then escapes.
+kb.push({
+  key: 'j', when: VISUAL, command: 'runCommands',
+  args: { commands: [{ command: 'type', args: { text: 'j' } }, 'jkEscape.arm'] },
+});
+kb.push({
+  key: 'k', when: `${VISUAL} && jkEscape.armed`, command: 'runCommands',
+  args: { commands: [{ command: 'type', args: { text: 'k' } }, 'jkEscape.disarm', 'extension.vim_escape'] },
 });
 
 // ── Terminal normal state ────────────────────────────────────────────
@@ -83,7 +95,7 @@ const pkg = {
   name: 'jk-escape',
   displayName: 'jk escape (local)',
   description: 'evil-escape style "jk" for the terminal and chat input, plus a terminal normal state.',
-  version: '0.1.0',
+  version: '0.2.0',
   publisher: 'local',
   license: 'UNLICENSED',
   engines: { vscode: '^1.85.0' },
