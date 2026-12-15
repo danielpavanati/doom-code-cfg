@@ -28,7 +28,7 @@ Doom Emacs–style VS Code setup built on [Doom Code](https://marketplace.visual
 | `C-M-x` | Command palette (M-x) |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom the whole window in / out / reset (per window, not saved) |
 
-Line numbers are relative. Font: JetBrains Mono at Doom Emacs's size (15px text, 18px lines), falling back to Consolas.
+Line numbers are relative. Font: JetBrains Mono at 14px with 18px lines, measured to match Doom Emacs's text height and line spacing (DejaVu Sans Mono 15px); falls back to Consolas.
 
 ## Minimal UI
 
