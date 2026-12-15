@@ -28,7 +28,7 @@ Doom Emacs–style VS Code setup built on [Doom Code](https://marketplace.visual
 | `C-M-x` | Command palette (M-x) |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom the whole window in / out / reset (per window, not saved) |
 
-Line numbers are relative.
+Line numbers are relative. Font: JetBrains Mono at Doom Emacs's size (15px text, 18px lines), falling back to Consolas.
 
 ## Minimal UI
 
@@ -57,8 +57,8 @@ basedpyright (instead of Pylance, at `standard` strictness), Ruff formatting/fix
 Requires VS Code (`code` on PATH) and Node.js (to build jk-escape).
 
 ```powershell
-git clone https://github.com/danielpavanati/vscode.git
-cd vscode
+git clone https://github.com/danielpavanati/doom-code-cfg.git
+cd doom-code-cfg
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -70,5 +70,7 @@ Run the same command after `git pull` to update. It is safe to re-run:
 - A failing step prints a warning and the rest still runs.
 
 `-SkipExtensions` installs only settings, keybindings and `custom-ui/` files.
+
+`install.ps1` also installs JetBrains Mono for the current user (no admin) if it is missing; `-SkipFont` skips that. Restart VS Code after the first install so it picks the font up.
 
 **Custom UI Style needs one manual step:** after the first install, whenever `custom-ui/` changes, and after every VS Code update, run *Custom UI Style: Reload* (`C-M-x`). It patches VS Code's own files and restarts VS Code (VS Code may then say the installation is corrupt; that's expected). *Custom UI Style: Rollback* undoes it.

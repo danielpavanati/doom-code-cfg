@@ -11,6 +11,15 @@
     // ── Ported from ~/.config/doom (WSL) ─────────────────────────────
     // (setq display-line-numbers-type 'relative)
     "editor.lineNumbers": "relative",
+
+    // Font: JetBrains Mono at Doom Emacs's size (15px text, 18px lines).
+    // Falls back to Consolas when JetBrains Mono isn't installed.
+    "editor.fontFamily": "'JetBrains Mono', Consolas, monospace",
+    "editor.fontSize": 15,
+    "editor.lineHeight": 18,
+    "terminal.integrated.fontFamily": "'JetBrains Mono', Consolas, monospace",
+    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.lineHeight": 1.2,
     // evil-escape: "jk" leaves insert mode
     "vim.insertModeKeyBindings": [
         {

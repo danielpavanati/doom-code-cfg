@@ -19,6 +19,7 @@
 [CmdletBinding()]
 param(
     [switch]$SkipExtensions,
+    [switch]$SkipFont,
     [switch]$Force
 )
 
@@ -82,6 +83,55 @@ try {
     }
 } catch {
     Add-Warning "could not install custom-ui files: $($_.Exception.Message)"
+}
+
+# ── JetBrains Mono (installed for the current user, no admin needed) ──
+function Test-JetBrainsMono {
+    foreach ($key in 'HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts',
+                     'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts') {
+        if (-not (Test-Path $key)) { continue }
+        $props = (Get-ItemProperty $key).PSObject.Properties
+        if ($props | Where-Object { $_.Name -match 'JetBrains ?Mono' -or "$($_.Value)" -match 'JetBrainsMono' }) { return $true }
+    }
+    return $false
+}
+
+if ($SkipFont) {
+    Write-Step 'Font skipped'
+} else {
+    Write-Step 'JetBrains Mono'
+    if (Test-JetBrainsMono) {
+        Write-Host '    already installed'
+    } else {
+        $tmp = Join-Path ([IO.Path]::GetTempPath()) "jetbrains-mono-$stamp"
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $release = Invoke-RestMethod 'https://api.github.com/repos/JetBrains/JetBrainsMono/releases/latest' -UseBasicParsing
+            $asset = $release.assets | Where-Object { $_.name -match '^JetBrainsMono-[\d.]+\.zip$' } | Select-Object -First 1
+            if (-not $asset) { throw 'no font zip found in the latest release' }
+            New-Item -ItemType Directory -Force $tmp | Out-Null
+            $zip = Join-Path $tmp $asset.name
+            Invoke-WebRequest $asset.browser_download_url -OutFile $zip -UseBasicParsing
+            Expand-Archive $zip -DestinationPath $tmp -Force
+
+            $fontDir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
+            $regKey = 'HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
+            New-Item -ItemType Directory -Force $fontDir | Out-Null
+            if (-not (Test-Path $regKey)) { New-Item -Force $regKey | Out-Null }
+            $fonts = Get-ChildItem (Join-Path $tmp 'fonts\ttf') -Filter '*.ttf'
+            foreach ($font in $fonts) {
+                $dest = Join-Path $fontDir $font.Name
+                Copy-Item $font.FullName $dest -Force
+                $name = ($font.BaseName -replace '^JetBrainsMono-', 'JetBrains Mono ') + ' (TrueType)'
+                Set-ItemProperty $regKey -Name $name -Value $dest
+            }
+            Write-Host "    installed $($fonts.Count) font files ($($release.tag_name)). Restart VS Code to use it."
+        } catch {
+            Add-Warning "JetBrains Mono: $($_.Exception.Message). VS Code falls back to Consolas; install it from https://github.com/JetBrains/JetBrainsMono/releases"
+        } finally {
+            Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 if ($SkipExtensions) {
