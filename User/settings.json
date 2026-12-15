@@ -9,27 +9,37 @@
     "workbench.colorTheme": "doom-one",
     "blitz3d.installation.BlitzPath": "C:\\Program Files\\Blitz3D",
     "blitzmax.base.path": "c:\\blitzmax\\BlitzMax",
-    "chat.viewSessions.orientation": "stacked",
     "blitz3d.outline.ParametersInOutline": true,
     "blitz3d.compilation.AutoCompilation": "Both",
     "redhat.telemetry.enabled": false,
     "kotlin.languageServer.enabled": false,
     "kotlin.debugAdapter.enabled": false,
-
     // ── Ported from ~/.config/doom (WSL) ─────────────────────────────
     // (setq display-line-numbers-type 'relative)
     "editor.lineNumbers": "relative",
-
     // evil-escape: "jk" leaves insert mode
     "vim.insertModeKeyBindings": [
-        { "before": ["j", "k"], "after": ["<Esc>"] }
+        {
+            "before": [
+                "j",
+                "k"
+            ],
+            "after": [
+                "<Esc>"
+            ]
+        }
     ],
-
     // :n K → doc popup at point (eldoc-box-help-at-point)
     "vim.normalModeKeyBindingsNonRecursive": [
-        { "before": ["K"], "commands": ["editor.action.showHover"] }
+        {
+            "before": [
+                "K"
+            ],
+            "commands": [
+                "editor.action.showHover"
+            ]
+        }
     ],
-
     // jk-escape extension: these commands must not be sent to the shell.
     // (Doom Code's own entries are repeated because a user value replaces its default.)
     "terminal.integrated.commandsToSkipShell": [
@@ -44,12 +54,14 @@
         "jkEscape.exitTerminalNormal",
         "jkEscape.enterTerminalNormal"
     ],
-
     // (setq vterm-environment '("CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1"))
     // Keeps Claude Code out of the alt screen so jk works inside it.
-    "terminal.integrated.env.linux": { "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1" },
-    "terminal.integrated.env.windows": { "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1" },
-
+    "terminal.integrated.env.linux": {
+        "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1"
+    },
+    "terminal.integrated.env.windows": {
+        "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1"
+    },
     // Leader bindings (map! :leader ...)
     "whichkey.bindingOverrides": [
         // SPC e → Project sidebar (+treemacs/toggle)
@@ -58,8 +70,18 @@
             "name": "Project sidebar",
             "type": "conditional",
             "bindings": [
-                { "key": "", "name": "default", "type": "command", "command": "workbench.view.explorer" },
-                { "key": "when:explorerViewletVisible", "name": "Hide sidebar", "type": "command", "command": "workbench.action.toggleSidebarVisibility" }
+                {
+                    "key": "",
+                    "name": "default",
+                    "type": "command",
+                    "command": "workbench.view.explorer"
+                },
+                {
+                    "key": "when:explorerViewletVisible",
+                    "name": "Hide sidebar",
+                    "type": "command",
+                    "command": "workbench.action.toggleSidebarVisibility"
+                }
             ]
         },
         // SPC E → Find file in sidebar (treemacs-find-file)
@@ -76,5 +98,7 @@
             "type": "command",
             "command": "workbench.actions.view.problems"
         }
-    ]
+    ],
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "chat.viewSessions.orientation": "stacked"
 }
