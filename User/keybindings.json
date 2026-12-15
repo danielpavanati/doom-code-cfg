@@ -1,0 +1,18 @@
+// Place your key bindings in this file to override the defaults
+// Ported from ~/.config/doom/config.el (WSL)
+[
+    // C-M-x → M-x (execute-extended-command)
+    { "key": "ctrl+alt+x", "command": "workbench.action.showCommands" },
+
+    // :n C-h/j/k/l → evil-window-left/down/up/right
+    { "key": "ctrl+h", "command": "workbench.action.navigateLeft",  "when": "editorTextFocus && vim.active && vim.mode == 'Normal' && !inQuickInput" },
+    { "key": "ctrl+j", "command": "workbench.action.navigateDown",  "when": "editorTextFocus && vim.active && vim.mode == 'Normal' && !inQuickInput" },
+    { "key": "ctrl+k", "command": "workbench.action.navigateUp",    "when": "editorTextFocus && vim.active && vim.mode == 'Normal' && !inQuickInput" },
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "editorTextFocus && vim.active && vim.mode == 'Normal' && !inQuickInput" },
+
+    // Same in the sidebar (evil-treemacs-state-map)
+    { "key": "ctrl+h", "command": "workbench.action.navigateLeft",  "when": "sideBarFocus && !inputFocus && !inQuickInput" },
+    { "key": "ctrl+j", "command": "workbench.action.navigateDown",  "when": "sideBarFocus && !inputFocus && !inQuickInput" },
+    { "key": "ctrl+k", "command": "workbench.action.navigateUp",    "when": "sideBarFocus && !inputFocus && !inQuickInput" },
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "sideBarFocus && !inputFocus && !inQuickInput" }
+]

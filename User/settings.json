@@ -1,0 +1,80 @@
+{
+    "liveServer.settings.host": "26.17.132.72",
+    "liveServer.settings.port": 5500,
+    "remote.SSH.remotePlatform": {
+        "192.168.0.110": "linux",
+        "192.168.0.108": "linux",
+        "192.168.0.109": "linux"
+    },
+    "workbench.colorTheme": "doom-one",
+    "blitz3d.installation.BlitzPath": "C:\\Program Files\\Blitz3D",
+    "blitzmax.base.path": "c:\\blitzmax\\BlitzMax",
+    "chat.viewSessions.orientation": "stacked",
+    "blitz3d.outline.ParametersInOutline": true,
+    "blitz3d.compilation.AutoCompilation": "Both",
+    "redhat.telemetry.enabled": false,
+    "kotlin.languageServer.enabled": false,
+    "kotlin.debugAdapter.enabled": false,
+
+    // ── Ported from ~/.config/doom (WSL) ─────────────────────────────
+    // (setq display-line-numbers-type 'relative)
+    "editor.lineNumbers": "relative",
+
+    // evil-escape: "jk" leaves insert mode
+    "vim.insertModeKeyBindings": [
+        { "before": ["j", "k"], "after": ["<Esc>"] }
+    ],
+
+    // :n K → doc popup at point (eldoc-box-help-at-point)
+    "vim.normalModeKeyBindingsNonRecursive": [
+        { "before": ["K"], "commands": ["editor.action.showHover"] }
+    ],
+
+    // jk-escape extension: these commands must not be sent to the shell.
+    // (Doom Code's own entries are repeated because a user value replaces its default.)
+    "terminal.integrated.commandsToSkipShell": [
+        "doom.whichKeyShow",
+        "doom.whichKeyHide",
+        "doom.terminalEscapePrefix",
+        "doom.terminalEscapeSpace",
+        "doom.terminalSendEscape",
+        "runCommands",
+        "jkEscape.run",
+        "jkEscape.noop",
+        "jkEscape.exitTerminalNormal",
+        "jkEscape.enterTerminalNormal"
+    ],
+
+    // (setq vterm-environment '("CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1"))
+    // Keeps Claude Code out of the alt screen so jk works inside it.
+    "terminal.integrated.env.linux": { "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1" },
+    "terminal.integrated.env.windows": { "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1" },
+
+    // Leader bindings (map! :leader ...)
+    "whichkey.bindingOverrides": [
+        // SPC e → Project sidebar (+treemacs/toggle)
+        {
+            "keys": "e",
+            "name": "Project sidebar",
+            "type": "conditional",
+            "bindings": [
+                { "key": "", "name": "default", "type": "command", "command": "workbench.view.explorer" },
+                { "key": "when:explorerViewletVisible", "name": "Hide sidebar", "type": "command", "command": "workbench.action.toggleSidebarVisibility" }
+            ]
+        },
+        // SPC E → Find file in sidebar (treemacs-find-file)
+        {
+            "keys": "E",
+            "name": "Find file in sidebar",
+            "type": "command",
+            "command": "workbench.files.action.showActiveFileInExplorer"
+        },
+        // SPC c X → Project diagnostics (flymake-show-project-diagnostics)
+        {
+            "keys": "c.X",
+            "name": "Project diagnostics",
+            "type": "command",
+            "command": "workbench.actions.view.problems"
+        }
+    ]
+}

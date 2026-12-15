@@ -1,0 +1,729 @@
+{
+  "name": "jk-escape",
+  "displayName": "jk escape (local)",
+  "description": "evil-escape style \"jk\" for the terminal and chat input, plus a terminal normal state.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "jk escape",
+      "properties": {
+        "jkEscape.timeout": {
+          "type": "number",
+          "default": 200,
+          "description": "Milliseconds after \"j\" during which \"k\" escapes."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "jkEscape.enterTerminalNormal",
+        "title": "jk escape: Terminal normal state"
+      },
+      {
+        "command": "jkEscape.exitTerminalNormal",
+        "title": "jk escape: Terminal insert state"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "j",
+        "when": "terminalFocus && !jkEscape.terminalNormal && !terminalAltBufferActive",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            {
+              "command": "workbench.action.terminal.sendSequence",
+              "args": {
+                "text": "j"
+              }
+            },
+            "jkEscape.arm"
+          ]
+        }
+      },
+      {
+        "key": "k",
+        "when": "terminalFocus && !jkEscape.terminalNormal && !terminalAltBufferActive && jkEscape.armed",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            {
+              "command": "workbench.action.terminal.sendSequence",
+              "args": {
+                "text": ""
+              }
+            },
+            "jkEscape.disarm",
+            "jkEscape.enterTerminalNormal"
+          ]
+        }
+      },
+      {
+        "key": "j",
+        "when": "inChatInput",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            {
+              "command": "type",
+              "args": {
+                "text": "j"
+              }
+            },
+            "jkEscape.arm"
+          ]
+        }
+      },
+      {
+        "key": "k",
+        "when": "inChatInput && jkEscape.armed",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            "deleteLeft",
+            "jkEscape.disarm",
+            "workbench.action.focusActiveEditorGroup"
+          ]
+        }
+      },
+      {
+        "key": "j",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollDown"
+        }
+      },
+      {
+        "key": "k",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollUp"
+        }
+      },
+      {
+        "key": "ctrl+e",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollDown"
+        }
+      },
+      {
+        "key": "ctrl+y",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollUp"
+        }
+      },
+      {
+        "key": "ctrl+d",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollDownPage"
+        }
+      },
+      {
+        "key": "ctrl+u",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollUpPage"
+        }
+      },
+      {
+        "key": "ctrl+f",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollDownPage"
+        }
+      },
+      {
+        "key": "ctrl+b",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollUpPage"
+        }
+      },
+      {
+        "key": "g g",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollToTop"
+        }
+      },
+      {
+        "key": "shift+g",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollToBottom"
+        }
+      },
+      {
+        "key": "shift+[",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollToPreviousCommand"
+        }
+      },
+      {
+        "key": "shift+]",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.scrollToNextCommand"
+        }
+      },
+      {
+        "key": "/",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.terminal.focusFind"
+        }
+      },
+      {
+        "key": "i",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.exitTerminalNormal"
+      },
+      {
+        "key": "a",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.exitTerminalNormal"
+      },
+      {
+        "key": "shift+i",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.exitTerminalNormal"
+      },
+      {
+        "key": "shift+a",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.exitTerminalNormal"
+      },
+      {
+        "key": "enter",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.exitTerminalNormal"
+      },
+      {
+        "key": "ctrl+h",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.navigateLeft"
+        }
+      },
+      {
+        "key": "ctrl+j",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.navigateDown"
+        }
+      },
+      {
+        "key": "ctrl+k",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.navigateUp"
+        }
+      },
+      {
+        "key": "ctrl+l",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.run",
+        "args": {
+          "command": "workbench.action.navigateRight"
+        }
+      },
+      {
+        "key": "space",
+        "command": "doom.whichKeyShow",
+        "args": {
+          "terminalFocus": true,
+          "terminalPanelOpen": false,
+          "explorerVisible": true
+        },
+        "when": "terminalFocus && jkEscape.terminalNormal && terminalEditorFocus && explorerViewletVisible && !whichkeyVisible"
+      },
+      {
+        "key": "space",
+        "command": "doom.whichKeyShow",
+        "args": {
+          "terminalFocus": true,
+          "terminalPanelOpen": false,
+          "explorerVisible": false
+        },
+        "when": "terminalFocus && jkEscape.terminalNormal && terminalEditorFocus && !explorerViewletVisible && !whichkeyVisible"
+      },
+      {
+        "key": "space",
+        "command": "doom.whichKeyShow",
+        "args": {
+          "terminalFocus": true,
+          "terminalPanelOpen": true,
+          "explorerVisible": true
+        },
+        "when": "terminalFocus && jkEscape.terminalNormal && !terminalEditorFocus && explorerViewletVisible && !whichkeyVisible"
+      },
+      {
+        "key": "space",
+        "command": "doom.whichKeyShow",
+        "args": {
+          "terminalFocus": true,
+          "terminalPanelOpen": true,
+          "explorerVisible": false
+        },
+        "when": "terminalFocus && jkEscape.terminalNormal && !terminalEditorFocus && !explorerViewletVisible && !whichkeyVisible"
+      },
+      {
+        "key": "b",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "c",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "d",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "e",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "f",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "h",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "l",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "m",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "n",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "o",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "p",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "q",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "r",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "s",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "t",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "u",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "v",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "w",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "x",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "y",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "z",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+b",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+c",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+d",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+e",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+f",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+h",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+j",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+k",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+l",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+m",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+n",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+o",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+p",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+q",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+r",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+s",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+t",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+u",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+v",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+w",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+x",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+y",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+z",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "0",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "1",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "2",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "3",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "4",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "5",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "6",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "7",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "8",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "9",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "-",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "=",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "[",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "]",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "\\",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": ";",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "'",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": ",",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": ".",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "`",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "backspace",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "delete",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "tab",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+0",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+1",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+2",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+3",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+4",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+5",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+6",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+7",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+8",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+9",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+-",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+=",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+\\",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+;",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+'",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+,",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+.",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      },
+      {
+        "key": "shift+`",
+        "when": "terminalFocus && jkEscape.terminalNormal",
+        "command": "jkEscape.noop"
+      }
+    ]
+  }
+}
