@@ -1,16 +1,10 @@
 {
-    "liveServer.settings.host": "26.17.132.72",
-    "liveServer.settings.port": 5500,
     "remote.SSH.remotePlatform": {
         "192.168.0.110": "linux",
         "192.168.0.108": "linux",
         "192.168.0.109": "linux"
     },
     "workbench.colorTheme": "doom-one",
-    "blitz3d.installation.BlitzPath": "C:\\Program Files\\Blitz3D",
-    "blitzmax.base.path": "c:\\blitzmax\\BlitzMax",
-    "blitz3d.outline.ParametersInOutline": true,
-    "blitz3d.compilation.AutoCompilation": "Both",
     "redhat.telemetry.enabled": false,
     "kotlin.languageServer.enabled": false,
     "kotlin.debugAdapter.enabled": false,
