@@ -105,6 +105,19 @@
     "custom-ui-style.external.imports": [
         "file://${userHome}/AppData/Roaming/Code/User/custom-ui/hide-titlebar.js"
     ],
+    "custom-ui-style.stylesheet": {
+        // No scrollbars anywhere (terminal, sidebar, panels, lists); scrolling still works.
+        ".monaco-scrollable-element > .scrollbar, .monaco-scrollable-element > .shadow": {
+            "display": "none !important"
+        },
+        ".xterm-viewport::-webkit-scrollbar, ::-webkit-scrollbar": {
+            "display": "none !important"
+        },
+        // Terminal: xterm.js uses its own scrollbar and overview ruler.
+        ".xterm .xterm-scrollable-element > .xterm-scrollbar, .xterm .xterm-scrollable-element > .xterm-shadow, .xterm .xterm-decoration-overview-ruler": {
+            "display": "none !important"
+        }
+    },
 
     // Leader bindings (map! :leader ...)
     "whichkey.bindingOverrides": [

@@ -33,6 +33,7 @@ Line numbers are relative.
 
 - **No title bar**, like an undecorated Emacs frame. VS Code always reserves a title bar in a normal window, so `custom-ui/hide-titlebar.js` (loaded by Custom UI Style) lays the window out one title bar taller and shifts it out of view. Window buttons and the menu are off too: move/resize with `Win+arrows`, close with `SPC q f` or `Alt+F4`.
 - **No status bar.** Vim's mode shows in the cursor shape; notifications via *Notifications: Show Notifications*, problems via `SPC c X`.
+- **No scrollbars** anywhere (CSS via Custom UI Style); scrolling still works.
 - **Classic flat layout** (`workbench.experimental.modernUI: false`): no floating panels with margins and rounded corners.
 
 ## Python
