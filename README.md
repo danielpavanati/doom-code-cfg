@@ -39,16 +39,19 @@ Line numbers are relative. The title bar is hidden entirely (like an undecorated
 
 ## Install
 
+Requires VS Code (`code` on PATH) and Node.js (to build jk-escape).
+
 ```powershell
-# settings
-Copy-Item User\*.json "$env:APPDATA\Code\User\"
-
-# extensions
-Get-Content extensions.txt | ForEach-Object { code --install-extension $_ }
-
-# jk-escape
-cd extensions\jk-escape
-node build-manifest.js
-npx @vscode/vsce package --allow-missing-repository --skip-license
-code --install-extension jk-escape-0.2.0.vsix
+git clone https://github.com/danielpavanati/vscode.git
+cd vscode
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
+
+Run the same command after `git pull` to update. It is safe to re-run:
+
+- `settings.json` / `keybindings.json` that already match are left alone; changed ones are backed up (`*.bak-<timestamp>`) before being replaced.
+- Extensions already installed are skipped.
+- jk-escape is rebuilt only when its version changes (`-Force` rebuilds anyway). Bump `version` in `build-manifest.js` when changing it.
+- A failing step prints a warning and the rest still runs.
+
+`-SkipExtensions` installs only settings and keybindings.
