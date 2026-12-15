@@ -119,6 +119,13 @@
             "type": "command",
             "command": "workbench.files.action.showActiveFileInExplorer"
         },
+        // SPC o f → New frame (make-frame): new window on the same project
+        {
+            "keys": "o.f",
+            "name": "New frame",
+            "type": "command",
+            "command": "workbench.action.duplicateWorkspaceInNewWindow"
+        },
         // SPC c X → Project diagnostics (flymake-show-project-diagnostics)
         {
             "keys": "c.X",

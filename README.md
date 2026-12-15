@@ -20,6 +20,7 @@ Doom Emacs–style VS Code setup built on [Doom Code](https://marketplace.visual
 | `SPC e` | Toggle project sidebar |
 | `SPC E` | Reveal current file in sidebar |
 | `SPC c X` | Project diagnostics (Problems) |
+| `SPC o f` | New frame (new window on the same project) |
 | `C-h/j/k/l` (normal, sidebar) | Move between windows |
 | `C-M-x` | Command palette (M-x) |
 
