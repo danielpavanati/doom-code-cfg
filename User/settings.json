@@ -4,14 +4,12 @@
         "192.168.0.108": "linux",
         "192.168.0.109": "linux"
     },
-    "workbench.colorTheme": "doom-one",
     "redhat.telemetry.enabled": false,
     "kotlin.languageServer.enabled": false,
     "kotlin.debugAdapter.enabled": false,
     // ── Ported from ~/.config/doom (WSL) ─────────────────────────────
     // (setq display-line-numbers-type 'relative)
     "editor.lineNumbers": "relative",
-
     // Font: JetBrains Mono sized to look like Doom Emacs (DejaVu 15px): 14px text, 18px lines.
     // Falls back to Consolas when JetBrains Mono isn't installed.
     "editor.fontFamily": "'JetBrains Mono', Consolas, monospace",
@@ -43,6 +41,12 @@
             ]
         }
     ],
+    // :ui ophints: flash the text a yank acts on.
+    "vim.highlightedyank.enable": true,
+    "vim.highlightedyank.duration": 100, // evil-goggles-duration 0.1
+    // Doom turns blink-cursor-mode off.
+    "editor.cursorBlinking": "solid",
+    "terminal.integrated.cursorBlinking": false,
     // jk-escape extension: these commands must not be sent to the shell.
     // (Doom Code's own entries are repeated because a user value replaces its default.)
     "terminal.integrated.commandsToSkipShell": [
@@ -74,11 +78,10 @@
     // Move/resize with Win+arrows, close with Alt+F4. Needs a restart.
     "window.titleBarStyle": "custom",
     "window.controlsStyle": "hidden",
-    "window.menuBarVisibility": "hidden",
+    "window.menuBarVisibility": "toggle",
     "window.commandCenter": false,
     "workbench.layoutControl.enabled": false,
     "workbench.editor.editorActionsLocation": "hidden",
-
     // ── Python (FastAPI / SQLAlchemy / Pydantic) ─────────────────────
     // Ruff formats, lints and sorts imports on save (SPC c f also uses it).
     "[python]": {
@@ -93,7 +96,6 @@
     // basedpyright defaults to "recommended" (much stricter); "standard" matches Pylance.
     "basedpyright.analysis.typeCheckingMode": "standard",
     "python.testing.pytestEnabled": true,
-
     // Install these in WSL/SSH remotes automatically when a remote window opens.
     "remote.defaultExtensionsIfInstalledLocally": [
         "ms-python.python",
@@ -104,13 +106,10 @@
         "tamasfe.even-better-toml",
         "ms-azuretools.vscode-containers"
     ],
-
     // Classic flat layout: no floating panels with margins and rounded corners.
     "workbench.experimental.modernUI": false,
-
     // No status bar (footer).
     "workbench.statusBar.visible": false,
-
     // Custom UI Style: patches VS Code's UI with the files in custom-ui/
     // (install.ps1 copies them to %APPDATA%\Code\User\custom-ui).
     // Apply with "Custom UI Style: Reload"; re-run after every VS Code update.
@@ -130,7 +129,6 @@
             "display": "none !important"
         }
     },
-
     // Leader bindings (map! :leader ...)
     "whichkey.bindingOverrides": [
         // SPC e → Project sidebar (+treemacs/toggle)
@@ -183,6 +181,8 @@
         }
     ],
     "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "doom.dashboard.openOnActivation": false,
     "chat.viewSessions.orientation": "stacked",
-    "doom.dashboard.openOnActivation": false
+    "workbench.colorTheme": "doom-one",
+    "workbench.activityBar.location": "hidden"
 }

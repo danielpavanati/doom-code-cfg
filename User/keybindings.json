@@ -16,6 +16,12 @@
     { "key": "ctrl+k", "command": "workbench.action.navigateUp",    "when": "sideBarFocus && !inputFocus && !inQuickInput" },
     { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "sideBarFocus && !inputFocus && !inQuickInput" },
 
+    // SPC b i (Open Editors list) when that list lives in the bottom panel:
+    // Doom Code only closes the sidebar, so close the panel instead.
+    { "key": "enter",  "command": "runCommands", "args": { "commands": ["list.select", "workbench.action.closePanel"] }, "when": "openEditorsFocus && panelFocus && !inputFocus" },
+    { "key": "q",      "command": "workbench.action.closePanel", "when": "openEditorsFocus && panelFocus && !inputFocus" },
+    { "key": "escape", "command": "workbench.action.closePanel", "when": "openEditorsFocus && panelFocus && !inputFocus" },
+
     // Zoom the whole window (text and UI), everywhere. Replaces Doom Code's
     // editor-only font zoom on these keys. Per window, not saved to settings.
     { "key": "ctrl+=", "command": "-editor.action.fontZoomIn",  "when": "editorTextFocus" },
