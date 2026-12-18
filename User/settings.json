@@ -39,6 +39,24 @@
             "commands": [
                 "editor.action.showHover"
             ]
+        },
+        // u / C-r through VS Code's own undo stack, so undoing back to the
+        // saved text clears the modified flag (Vim's undo leaves it set).
+        {
+            "before": [
+                "u"
+            ],
+            "commands": [
+                "undo"
+            ]
+        },
+        {
+            "before": [
+                "<C-r>"
+            ],
+            "commands": [
+                "redo"
+            ]
         }
     ],
     // :ui ophints: flash the text a yank acts on.
